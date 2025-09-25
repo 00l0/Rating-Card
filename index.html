@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+
+    <title>Frontend Mentor | Interactive rating component</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="rate-page" style="display: block;" id="rate-page">
+        <div class="logo">
+          <img src="images/icon-star.svg" alt="" />
+        </div>
+        <div class="texts">
+          <h2 class="title">How did we do?</h2>
+          <p>
+            Please let us know how we did with your support request. All
+            feedback is appreciated to help us improve our offering!
+          </p>
+        </div>
+        <div class="rating">
+          <div class="stars" id="stars">
+            <!-- <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div> -->
+          </div>
+          <button onclick="" type="submit" id="submit">Submit</button>
+        </div>
+      </div>
+      <div class="thank-page" id="thank-page" style="display: none;">
+        <div class="img">
+          <img src="images/illustration-thank-you.svg" alt="" />
+        </div>
+        <div class="rate" id="rate">
+          
+        </div>
+        <div class="texts">
+          <h2>Thank you!</h2>
+          <p>
+            We appreciate you taking the time to give a rating. If you ever need
+            more support, don’t hesitate to get in touch!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let rating = [1, 2, 3, 4, 5];
+      let stars = document.getElementById("stars");
+      let index = 0;
+      for (const star of rating) {
+        stars.innerHTML += `
+        <div onclick='clicked(${index})' class="star">${star}</div>
+        `;
+        index++;
+      }
+
+      let userRate = 0;
+
+      function clicked(index) {
+        // نجيب كل النجوم
+        let allStars = document.querySelectorAll(".star");
+
+        // نشيل الكلاس 'active' من كل النجوم
+        allStars.forEach((star) => star.classList.remove("active"));
+
+        // نضيف الكلاس 'active' للنجمة اللي ضغطت عليها
+        allStars[index].classList.add("active");
+
+        userRate = rating[index];
+
+        // نطبع قيمة النجمة في console
+        console.log(rating[index]);
+      }
+
+
+      let submitBtn = document.getElementById("submit")
+      submitBtn.addEventListener("click" , function(){
+        if (userRate != 0) {
+          let ratePage = document.getElementById("rate-page")
+          ratePage.style.display = "none"
+
+          let thankPage = document.getElementById("thank-page")
+          thankPage.style.display = "flex"
+
+          let rate = document.getElementById("rate")
+          rate.innerHTML = `<p>You selected ${userRate} out of 5</p>`
+
+        }else console.log("no value")
+      })
+    </script>
+    <!-- How did we do?
+
+  Please let us know how we did with your support request. All feedback is appreciated 
+  to help us improve our offering!
+
+  1 2 3 4 5
+
+  Submit -->
+
+    <!-- /=============================== -->
+    <!-- 
+  You selected 4 out of 5
+
+  Thank you!
+
+  We appreciate you taking the time to give a rating. If you ever need more support, 
+  don’t hesitate to get in touch!
+
+  Thank you state end -->
+
+    <!-- <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </div> -->
+  </body>
+</html>
